@@ -1,0 +1,23 @@
+{
+  "name": "Unsloth Studio & Llama Lab",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "unsloth-lab",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.languageServer": "Pylance"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  },
+  "remoteUser": "unsloth",
+  "updateRemoteUserUID": true, 
+  "forwardPorts": [8888, 8000, 8080]
+}

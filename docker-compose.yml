@@ -1,0 +1,22 @@
+services:
+  unsloth-lab:
+    build: .
+    image: unsloth-custom-lab
+    container_name: unsloth_studio_container
+    volumes:
+      - .:/workspace
+      - ~/.cache/huggingface:/home/unsloth/.cache/huggingface # ホストのキャッシュを共有
+    ports:
+      - "8888:8888" # Unsloth Studio (GUI) / Jupyter
+      - "8000:8000" # vLLM / llama-server API
+      - "8080:8080" # Additional API / WebUI
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    shm_size: '24gb' # 学習時の共有メモリ不足を防止
+    stdin_open: true
+    tty: true
